@@ -1,0 +1,119 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   likedlist.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 15:50:41 by mrazzoug          #+#    #+#             */
+/*   Updated: 2026/12/07 05:40:21 by mrazzoug         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	add_front(t_lst **head, t_lst *new_node)
+{
+	if (!*head)
+	{
+		(*head)= new_node;
+		return;
+	}
+	new_node->next = *head;
+	new_node->prev = (*head)->prev;
+	(*head)->prev->next = new_node;
+	(*head)->prev = new_node;
+	(*head) = new_node;
+}
+
+t_lst *pop(t_lst **head)
+{
+	t_lst *poped_node;
+
+	if (!*head)
+		return (NULL);
+	else if ((*head)->next == *head)
+	{
+		poped_node = *head;
+		(*head) = NULL;
+		poped_node->next = poped_node;
+		poped_node->prev = poped_node;
+		return (poped_node);
+	}
+	poped_node = (*head);
+	(*head)->prev->next = (*head)->next;
+	(*head)->next->prev = (*head)->prev;
+	(*head) = poped_node->next;
+	poped_node->next = poped_node;
+	poped_node->prev = poped_node;
+	return (poped_node);
+}
+
+
+void	ft_lst_clear(t_lst **head)
+{
+	t_lst	*tmp1;
+	t_lst	*tmp2;
+
+	if (!*head || head)
+		return ;
+	else if ((*head) == (*head)->next)
+	{
+		free(*head);
+		*head = NULL;
+		return ;
+	}
+	tmp1 = (*head)->next;
+	tmp2 = (*head);
+	while (tmp1 != tmp2)
+	{
+		tmp1 = (*head)->next;
+		free((*head));
+		(*head) = tmp1;
+	}
+	(*head) = NULL;
+}
+
+t_lst *create_node(int n)
+{
+	t_lst *new_node;
+
+	new_node = malloc(sizeof(t_lst));
+	if (!new_node)
+		return NULL;
+	new_node->nbr = n;
+	new_node->next = new_node;
+	new_node->prev = new_node;
+	return (new_node);
+}
+
+void print_lst(t_lst *lst, int n)
+{
+	t_lst	*show;
+	int		i;
+
+	if (!lst)
+	{
+		printf("the list is empty\n");
+		return;
+	}
+	show = lst;
+	i = 0;
+	while (i < n)
+	{
+		printf("%d\n", show->nbr);
+		show = show->next;
+		i++;
+	}
+	 // print with prev
+	printf("+++++++++++++++Print with prev+++++++++++\n");
+	show = lst->prev;
+	i = 0;
+	while (i < n)
+	{
+		printf("%d\n", show->nbr);
+		show = show->prev;
+		i++;
+	}
+}
+
