@@ -31,7 +31,7 @@ void	ft_lst_clear(t_lst **head);
 t_lst *pop(t_lst **head);
 void	add_front(t_lst **head, t_lst *new_node);
 void print_lst(t_lst *lst, int n);
-
+void	add_back(t_lst **head, t_lst *new_node);
 // +++++++++ operation +++++
 void	ra(t_lst **head);
 void	rb(t_lst **head);

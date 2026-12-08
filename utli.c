@@ -1,0 +1,90 @@
+#include "push_swap.h"
+#include <stdio.h>
+void ft_free(t_lst **head)
+{
+	ft_lst_clear(head);
+	write(2, "Error", 5);
+}
+
+int ft_checker(t_lst *head, int nmb)
+{
+	t_lst *tmp;
+
+	if (head == NULL)
+		return (1);
+	tmp = head->next;
+	if (head->nbr == nmb)
+			return (-1);
+	while(tmp != head)
+	{
+		if (tmp->nbr == nmb)
+			return (-1);
+		tmp = tmp->next;
+	}
+	return(1);
+}
+int ft_atoi(char *str, int *i, int *n, int sign)
+{
+	ssize_t nmb;
+
+	nmb = 0;
+	if (str[*i] == '+' || str[*i] == '-')
+		(*i)++;
+	while(str[*i] >= '0' && str[*i] <= '9')
+	{
+		nmb = (nmb * 10) + (str[*i] - 48);
+		(*i)++;
+	}
+	nmb = sign * nmb;
+	if (nmb > 2147483647 || nmb < -2147483648)
+		*n = -1;
+	return (nmb);
+}
+int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign)
+{
+	int nbr;
+	int n;
+
+	n = 0;
+	nbr = ft_atoi(str, i, &n, sign);
+	if (n == -1)
+		return (-1);
+	if (ft_checker(*head, nbr) == -1)
+		return (-1);
+	add_back(head,create_node(nbr));
+	return (1);
+}
+
+int ft_stringarg(t_lst **head, char *str, int i, int n)
+{
+	if (!*str)
+		return (-1);
+	while (str[i] && n != -1)
+	{
+		while ((str[i] == 32) || (str[i] >= 9 && str[i] <= 13))
+			i++;
+		if (str[i] == '-'  && (str[i + 1] >= '0' && str[i + 1] <= '9'))
+			n = ft_figure_it_out_man(head, str, &i, -1);
+		else if (str[i] == '+'  && (str[i + 1] >= '0' && str[i + 1] <= '9'))
+			n = ft_figure_it_out_man(head, str, &i, 1);
+		else if (str[i] >= '0' && str[i] <= '9')
+			n = ft_figure_it_out_man(head, str, &i, 1);
+        else if (str[i] != '\0')
+			return(-1); // this for now just so we can know that an error acurade
+	}
+	if(n == -1 || *head == NULL)
+		return(-1);
+	return (1);
+}
+int ft_nbrarg(t_lst **head, char **argv, int argc)
+{
+	int pos = 1;
+
+	while (pos < argc)
+	{
+		if (ft_stringarg(head,argv[pos],0,0) == -1)
+			return (-1);
+		pos++;
+	}
+	return (1);
+}
