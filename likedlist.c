@@ -25,6 +25,22 @@ void	add_front(t_lst **head, t_lst *new_node)
 	(*head)->prev = new_node;
 	(*head) = new_node;
 }
+///badr added this
+
+void	add_back(t_lst **head, t_lst *new_node)
+{
+	if (!*head)
+	{
+		(*head) = new_node;
+		return;
+	}
+	(*head)->prev->next = new_node;
+	new_node->prev = (*head)->prev;
+	new_node->next = (*head);
+	(*head)->prev = new_node;
+}
+///
+
 
 t_lst *pop(t_lst **head)
 {
@@ -55,7 +71,7 @@ void	ft_lst_clear(t_lst **head)
 	t_lst	*tmp1;
 	t_lst	*tmp2;
 
-	if (!*head || head)
+	if (*head == NULL) // there was a bug here where head head is always true so your last condition makes your function do nothing the only thing i had to do is remove it
 		return ;
 	else if ((*head) == (*head)->next)
 	{
