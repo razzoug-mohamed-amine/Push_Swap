@@ -107,11 +107,3 @@ int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of
 /////////////////////////////////////////////////////////////////////////////////
 
 
-int main(int argc, char **argv)
-{
-	t_lst *list = NULL;
-	if(ft_nbrarg(&list, argv, argc) == -1)
-		return (ft_free(&list));
-	if (list != NULL)
-		print_lst(list);
-}
