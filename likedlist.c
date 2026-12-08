@@ -103,7 +103,7 @@ t_lst *create_node(int n)
 	return (new_node);
 }
 
-void print_lst(t_lst *lst, int n)
+void print_lst(t_lst *lst)
 {
 	t_lst	*show;
 	int		i;
@@ -113,23 +113,12 @@ void print_lst(t_lst *lst, int n)
 		printf("the list is empty\n");
 		return;
 	}
-	show = lst;
-	i = 0;
-	while (i < n)
+	show = lst->next;
+	printf("%d\n", lst->nbr);
+	while (show != lst)
 	{
 		printf("%d\n", show->nbr);
 		show = show->next;
-		i++;
-	}
-	 // print with prev
-	printf("+++++++++++++++Print with prev+++++++++++\n");
-	show = lst->prev;
-	i = 0;
-	while (i < n)
-	{
-		printf("%d\n", show->nbr);
-		show = show->prev;
-		i++;
 	}
 }
 
