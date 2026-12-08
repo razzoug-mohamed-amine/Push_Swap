@@ -6,7 +6,7 @@ void ft_free(t_lst **head)
 	write(2, "Error", 5);
 }
 
-int ft_checker(t_lst *head, int nmb)
+int ft_checker(t_lst *head, int nmb)// this function checks if we have are going tp add a dublicate
 {
 	t_lst *tmp;
 
@@ -23,7 +23,7 @@ int ft_checker(t_lst *head, int nmb)
 	}
 	return(1);
 }
-int ft_atoi(char *str, int *i, int *n, int sign)
+int ft_atoi(char *str, int *i, int *n, int sign) // this converse the string the number
 {
 	ssize_t nmb;
 
@@ -40,10 +40,12 @@ int ft_atoi(char *str, int *i, int *n, int sign)
 		*n = -1;
 	return (nmb);
 }
-int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign)
+
+int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign) // this checks the malloc the atoi return and the checker return if someone failed
 {
 	int nbr;
 	int n;
+	t_lst *new_node;
 
 	n = 0;
 	nbr = ft_atoi(str, i, &n, sign);
@@ -51,11 +53,14 @@ int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign)
 		return (-1);
 	if (ft_checker(*head, nbr) == -1)
 		return (-1);
-	add_back(head,create_node(nbr));
+	new_node = create_node(nbr);
+	if (new_node == NULL)
+		return (-1);
+	add_back(head,new_node);
 	return (1);
 }
 
-int ft_stringarg(t_lst **head, char *str, int i, int n)
+int ft_stringarg(t_lst **head, char *str, int i, int n) // this skips the basically you give her a string takes the number converse it and put it in the list with the help of other functions
 {
 	if (!*str)
 		return (-1);
@@ -76,7 +81,8 @@ int ft_stringarg(t_lst **head, char *str, int i, int n)
 		return(-1);
 	return (1);
 }
-int ft_nbrarg(t_lst **head, char **argv, int argc)
+
+int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of input
 {
 	int pos = 1;
 
