@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:15:40 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/07 05:50:27 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/07 06:54:15 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,13 @@ void    pa(t_lst **headA, t_lst **headB)
         return ;
     po = pop(headB);
     add_front(headA, po);
+}
+
+void	swap(t_lst **head)
+{
+	t_lst	*tmp;
+
+	if (!*head || *head == (*head)->next)
+		return ;
+	
 }
