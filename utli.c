@@ -82,13 +82,13 @@ int ft_stringarg(t_lst **head, char *str, int i, int n) // this skips the basica
 	return (1);
 }
 
-int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of input
+int ft_nbrarg(t_data *stack, char **argv, int argc) // this for agrv argc type of input
 {
 	int pos = 1;
 
 	while (pos < argc)
 	{
-		if (ft_stringarg(head,argv[pos],0,0) == -1)
+		if (ft_stringarg(&(stack->head_a),argv[pos],0,0) == -1)
 			return (-1);
 		pos++;
 	}

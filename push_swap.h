@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 15:43:21 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:57:06 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,12 @@ typedef struct s_lst
 	struct s_lst	*next;
 }	t_lst;
 
+typedef struct s_data
+{
+	t_lst	*head_a;
+	t_lst	*head_b;
+	int		size_a;
+}	t_data;
 
 // _------ playing with the linked list-----_
 t_lst *create_node(int n);
@@ -34,7 +40,7 @@ void print_lst(t_lst *lst, int n);
 void	add_back(t_lst **head, t_lst *new_node);
 
 // ++++++++ parser +++++++
-int ft_nbrarg(t_lst **head, char **argv, int argc); 
+int ft_nbrarg(t_data *stack, char **argv, int argc);
 
 // +++++++++ operation +++++
 void	ra(t_lst **head);
