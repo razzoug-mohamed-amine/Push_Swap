@@ -6,17 +6,22 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:15:40 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 16:35:42 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:03:51 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+void rotation(t_lst **head)
+{
+	(*head) = (*head)->next;
+}
+
 void	ra(t_lst **head)
 {
 	if (!*head)
 		return ;
-	(*head) = (*head)->next;
+	rotation(head);
 	write(1, "ra\n", 3);
 }
 
@@ -24,7 +29,7 @@ void	rb(t_lst **head)
 {
 	if (!*head)
 		return ;
-	(*head) = (*head)->next;
+	rotation(head);
 	write(1, "rb\n", 3);
 }
 
@@ -32,16 +37,21 @@ void	rr(t_lst **headA, t_lst **headB)
 {
 	if (!*headA || !*headB)
 		return ;
-	(*headA) = (*headA)->next;
-	(*headB) = (*headB)->next;
+	rotation(headA);
+	rotation(headB);
 	write(1, "rr\n", 3);
+}
+
+void revers_rotation(t_lst **head)
+{
+	(*head) = (*head)->prev;
 }
 
 void	rra(t_lst **head)
 {
 	if (!*head)
 		return ;
-	(*head) = (*head)->prev;
+	revers_rotation(head);
 	write(1, "rra\n", 4);
 }
 
@@ -49,7 +59,7 @@ void	rrb(t_lst **head)
 {
 	if (!*head)
 		return ;
-	(*head) = (*head)->prev;
+	revers_rotation(head);
 	write(1, "rrb\n", 4);
 }
 
@@ -57,24 +67,26 @@ void	rrr(t_lst **headA, t_lst **headB)
 {
 	if (!*headA || !*headB)
 		return ;
-	(*headA) = (*headA)->prev;
-	(*headB) = (*headB)->prev;
+	revers_rotation(headA);
+	revers_rotation(headB);
 	write(1, "rrr\n", 4);
 }
 
-void	pb(t_lst **headA, t_lst **headB)
+void	pb(t_data *stack)
 	{
-	if (!*headA)
+	if (!stack->head_a)
 		return ;
-	add_front(headB, pop(headA));
+	add_front(&stack->head_b, pop(&stack->head_a));
+	stack->size_a--;
 	write(1, "pb\n", 3);
 }
 
-void	pa(t_lst **headA, t_lst **headB)
+void	pa(t_data *stack)
 {
-	if (!*headB)
+	if (!stack->head_b)
 		return ;
-	add_front(headA, pop(headB));
+	add_front(&stack->head_a, pop(&stack->head_b));
+	stack->size_a++;
 	write(1, "pa\n", 3);
 }
 
