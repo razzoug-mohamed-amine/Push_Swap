@@ -1,5 +1,5 @@
 #include "push_swap.h"
-#include <stdio.h>
+
 void ft_free(t_lst **head)
 {
 	ft_lst_clear(head);
