@@ -88,7 +88,7 @@ int ft_stringarg(t_lst **head, char *str, int i, int n)
 		else if (str[i] >= '0' && str[i] <= '9')
 			n = ft_figure_it_out_man(head, str, &i, 1);
         else if (str[i] != '\0')
-			return(-1); // this for now just so we can know that an error acurade
+			return(-1); // this for now just so we can know that an error acurade 
 	}
 	if(n == -1)
 		return(-1);
