@@ -1,12 +1,13 @@
 #include "push_swap.h"
-
-void ft_free(t_lst **head)
+#include <stdio.h>
+int ft_free(t_lst **head)
 {
 	ft_lst_clear(head);
-	write(2, "Error", 5);
+	write(2, "Error\n", 6);
+	return (1);
 }
-
-int ft_checker(t_lst *head, int nmb)// this function checks if we have are going tp add a dublicate
+// this function checks if we have are going to add a dublicate
+int ft_checker(t_lst *head, int nmb)
 {
 	t_lst *tmp;
 
@@ -23,16 +24,24 @@ int ft_checker(t_lst *head, int nmb)// this function checks if we have are going
 	}
 	return(1);
 }
-int ft_atoi(char *str, int *i, int *n, int sign) // this converse the string the number
+ // this converse the string the number
+int ft_atoi(char *str, int *i, int *n, int sign)
 {
 	ssize_t nmb;
 
 	nmb = 0;
 	if (str[*i] == '+' || str[*i] == '-')
 		(*i)++;
-	while(str[*i] >= '0' && str[*i] <= '9')
+	while(str[*i])
 	{
-		nmb = (nmb * 10) + (str[*i] - 48);
+		if (str[*i] >= '0' && str[*i] <= '9')
+		{
+			nmb = (nmb * 10) + (str[*i] - 48);
+		}
+		else if ((str[*i] == 32) || (str[*i] >= 9 && str[*i] <= 13))
+			break;
+		else 
+			*n = -1;
 		(*i)++;
 	}
 	nmb = sign * nmb;
@@ -40,8 +49,8 @@ int ft_atoi(char *str, int *i, int *n, int sign) // this converse the string the
 		*n = -1;
 	return (nmb);
 }
-
-int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign) // this checks the malloc the atoi return and the checker return if someone failed
+// this checks the malloc the atoi return and the checker return if someone failed
+int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign) 
 {
 	int nbr;
 	int n;
@@ -59,8 +68,8 @@ int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign) // this chec
 	add_back(head,new_node);
 	return (1);
 }
-
-int ft_stringarg(t_lst **head, char *str, int i, int n) // this skips the basically you give her a string takes the number converse it and put it in the list with the help of other functions
+// this skips the basically you give her a string takes the number converse it and put it in the list with the help of other functions
+int ft_stringarg(t_lst **head, char *str, int i, int n)
 {
 	if (!*str)
 		return (-1);
@@ -77,7 +86,7 @@ int ft_stringarg(t_lst **head, char *str, int i, int n) // this skips the basica
         else if (str[i] != '\0')
 			return(-1); // this for now just so we can know that an error acurade
 	}
-	if(n == -1 || *head == NULL)
+	if(n == -1)
 		return(-1);
 	return (1);
 }
@@ -94,3 +103,7 @@ int ft_nbrarg(t_data *stack, char **argv, int argc) // this for agrv argc type o
 	}
 	return (1);
 }
+
+/////////////////////////////////////////////////////////////////////////////////
+
+

@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:50:41 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 18:50:27 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:52:08 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,23 +103,21 @@ t_lst *create_node(int n)
 	return (new_node);
 }
 
-void print_lst(t_lst *lst, int n)
+void print_lst(t_lst *lst)
 {
 	t_lst	*show;
-	int		i;
 
 	if (!lst)
 	{
 		printf("the list is empty\n");
 		return;
 	}
-	show = lst;
-	i = 0;
-	while (i < n)
+	show = lst->next;
+	printf("%d\n", lst->nbr);
+	while (show != lst)
 	{
 		printf("%d\n", show->nbr);
 		show = show->next;
-		i++;
 	}
 	 // print with prev
 // 	printf("+++++++++++++++Print with prev+++++++++++\n");

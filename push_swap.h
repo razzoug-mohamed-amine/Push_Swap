@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 18:57:06 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:59:42 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,12 @@ t_lst *create_node(int n);
 void	ft_lst_clear(t_lst **head);
 t_lst *pop(t_lst **head);
 void	add_front(t_lst **head, t_lst *new_node);
-void print_lst(t_lst *lst, int n);
+void print_lst(t_lst *lst);
 void	add_back(t_lst **head, t_lst *new_node);
 
 // ++++++++ parser +++++++
-int ft_nbrarg(t_data *stack, char **argv, int argc);
+int		ft_nbrarg(t_data *stack, char **argv, int argc);
+float	compute_disorder(t_data	*stack, int	i,int j);
 
 // +++++++++ operation +++++
 void	ra(t_lst **head);
