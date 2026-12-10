@@ -105,5 +105,149 @@ int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of
 }
 
 /////////////////////////////////////////////////////////////////////////////////
+// int main(int arc, char **arv)
+// {
+// 	t_lst *heada;
+// 	t_lst *headb;
+// 	t_lst *tmp;
+// 	t_lst *going;
+// 	int i;
+// 	t_lst *swap;
+// 	int smalles;
+
+// 	heada = NULL;
+// 	if (ft_nbrarg(&heada, arv, arc) == -1)
+// 	{
+// 		return(ft_free(&heada));
+// 	}
+// 	headb = NULL;
+// 	int done = 0;
+// 	while(done != 1)
+// 	{
+// 		tmp = heada->prev;
+// 		smalles = heada->nbr; 
+// 		while (tmp != heada )
+// 		{
+// 			if (heada->nbr < smalles)
+// 				smalles = heada->nbr;
+// 			ra(&heada);
+// 		}
+// 		i = smalles;
+// 		while(heada->nbr != i)
+// 		{
+// 			ra(&heada);
+// 		}
+// 		pb(&heada,&headb);
+// 		tmp = heada->prev;
+		
+// 		if (heada->next == heada)
+// 		{
+// 			done = 1;
+// 			while (headb != NULL)
+// 			{
+// 				pa(&heada,&headb);
+// 			}
+// 		}
+// 	}
+// 	print_lst(heada);
+// }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// int main(int arc, char **arv)
+// {
+// 	t_lst *heada;
+// 	t_lst *headb;
+// 	t_lst *tmp;
+// 	t_lst *going;
+// 	int i;
+// 	t_lst *swap;
+// 	int smalles;
+// 	int next_smalles;
+
+// 	heada = NULL;
+// 	if (ft_nbrarg(&heada, arv, arc) == -1)
+// 	{
+// 		return(ft_free(&heada));
+// 	}
+// 	headb = NULL;
+// 	int done = 0;
+// 	smalles = heada->prev->nbr;
+// 	next_smalles = smalles;
+// 	while(done != 1)
+// 	{
+// 		smalles = next_smalles;
+// 		while (smalles != heada->nbr )
+// 		{
+// 			if (heada->nbr < smalles)
+// 				smalles = heada->nbr;
+// 			if (heada->nbr < next_smalles && heada->nbr > smalles )
+// 				next_smalles = heada->nbr;
+// 			ra(&heada);
+// 		}
+// 		while(heada->nbr != smalles)
+// 		{
+// 			ra(&heada);
+// 		}
+// 		pb(&heada,&headb);
+// 		tmp = heada->prev;
+		
+// 		if (heada->next == heada)
+// 		{
+// 			done = 1;
+// 			while (headb != NULL)
+// 			{
+// 				pa(&heada,&headb);
+// 			}
+// 		}
+// 	}
+// 	print_lst(heada);
+// }
+
+
+
+
+
+	// head = NULL;
+	// ft_nbrarg(&head, arv, arc);
+	// tmp = head->next;
+	// while(head != tmp)
+	// {
+	// 	going = tmp;
+	// 	while(head != going)
+	// 	{
+	// 		if (going->nbr < going->prev->nbr)
+	// 		{
+	// 			swap = going->prev;
+	// 			if(swap == head)
+	// 			{
+	// 				head = going;
+	// 				tmp = head->next;
+	// 			}
+	// 			going->next->prev = swap;
+	// 			swap->prev->next = going;
+	// 			going->prev = swap->prev;
+	// 			swap->prev = going;
+	// 			swap->next = going->next;
+	// 			going->next = swap;
+	// 		}
+	// 		else
+    // 			break;
+	// 		going = going->prev;
+	// 	}
+	// 	tmp = tmp->next;
+	// }
+	// print_lst(head);

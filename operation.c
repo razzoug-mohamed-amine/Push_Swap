@@ -81,3 +81,4 @@ void    pa(t_lst **headA, t_lst **headB)
     po = pop(headB);
     add_front(headA, po);
 }
+
