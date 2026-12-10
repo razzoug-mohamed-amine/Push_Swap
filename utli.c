@@ -28,6 +28,7 @@ int ft_checker(t_lst *head, int nmb)
 int ft_atoi(char *str, int *i, int *n, int sign)
 {
 	ssize_t nmb;
+	ssize_t nmb2;
 
 	nmb = 0;
 	if (str[*i] == '+' || str[*i] == '-')
@@ -36,7 +37,10 @@ int ft_atoi(char *str, int *i, int *n, int sign)
 	{
 		if (str[*i] >= '0' && str[*i] <= '9')
 		{
+			nmb2 = nmb;
 			nmb = (nmb * 10) + (str[*i] - 48);
+			if ((nmb - (str[*i] - 48)) / 10 != nmb2)
+				*n = -1;
 		}
 		else if ((str[*i] == 32) || (str[*i] >= 9 && str[*i] <= 13))
 			break;
@@ -104,57 +108,57 @@ int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of
 	return (1);
 }
 
-/////////////////////////////////////////////////////////////////////////////////
-// int main(int arc, char **arv)
-// {
-// 	t_lst *heada;
-// 	t_lst *headb;
-// 	t_lst *tmp;
-// 	t_lst *going;
-// 	int i;
-// 	t_lst *swap;
-// 	int smalles;
+///////////////////////////////////////////////////////////////////////////////
+int main(int arc, char **arv)
+{
+	t_lst *heada;
+	t_lst *headb;
+	t_lst *tmp;
+	t_lst *going;
+	int i;
+	t_lst *swap;
+	int smalles;
 
-// 	heada = NULL;
-// 	if (ft_nbrarg(&heada, arv, arc) == -1)
-// 	{
-// 		return(ft_free(&heada));
-// 	}
-// 	headb = NULL;
-// 	int done = 0;
-// 	while(done != 1)
-// 	{
-// 		tmp = heada->prev;
-// 		smalles = heada->nbr; 
-// 		while (tmp != heada )
-// 		{
-// 			if (heada->nbr < smalles)
-// 				smalles = heada->nbr;
-// 			ra(&heada);
-// 		}
-// 		i = smalles;
-// 		while(heada->nbr != i)
-// 		{
-// 			ra(&heada);
-// 		}
-// 		pb(&heada,&headb);
-// 		tmp = heada->prev;
+	heada = NULL;
+	if (ft_nbrarg(&heada, arv, arc) == -1)
+	{
+		return(ft_free(&heada));
+	}
+
+	print_lst(heada);
+}
+
+
+
+	// headb = NULL;
+	// int done = 0;
+	// while(done != 1)
+	// {
+	// 	tmp = heada->prev;
+	// 	smalles = heada->nbr; 
+	// 	while (tmp != heada )
+	// 	{
+	// 		if (heada->nbr < smalles)
+	// 			smalles = heada->nbr;
+	// 		ra(&heada);
+	// 	}
+	// 	i = smalles;
+	// 	while(heada->nbr != i)
+	// 	{
+	// 		ra(&heada);
+	// 	}
+	// 	pb(&heada,&headb);
+	// 	tmp = heada->prev;
 		
-// 		if (heada->next == heada)
-// 		{
-// 			done = 1;
-// 			while (headb != NULL)
-// 			{
-// 				pa(&heada,&headb);
-// 			}
-// 		}
-// 	}
-// 	print_lst(heada);
-// }
-
-
-
-
+	// 	if (heada->next == heada)
+	// 	{
+	// 		done = 1;
+	// 		while (headb != NULL)
+	// 		{
+	// 			pa(&heada,&headb);
+	// 		}
+	// 	}
+	// }
 
 
 
