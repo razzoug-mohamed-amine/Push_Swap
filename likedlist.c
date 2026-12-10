@@ -100,13 +100,13 @@ t_lst *create_node(int n)
 	new_node->nbr = n;
 	new_node->next = new_node;
 	new_node->prev = new_node;
+	new_node->rank = 0;
 	return (new_node);
 }
 
 void print_lst(t_lst *lst)
 {
 	t_lst	*show;
-	int		i;
 
 	if (!lst)
 	{
@@ -114,10 +114,10 @@ void print_lst(t_lst *lst)
 		return;
 	}
 	show = lst->next;
-	printf("%d\n", lst->nbr);
+	printf("%d\n", lst->rank);
 	while (show != lst)
 	{
-		printf("%d\n", show->nbr);
+		printf("%d\n", show->rank);
 		show = show->next;
 	}
 }

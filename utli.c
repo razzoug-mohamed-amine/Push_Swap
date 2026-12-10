@@ -95,37 +95,104 @@ int ft_stringarg(t_lst **head, char *str, int i, int n)
 	return (1);
 }
 
-int ft_nbrarg(t_lst **head, char **argv, int argc) // this for agrv argc type of input
+void	ft_first(t_data *stack,int *smallest,t_lst *tmp,int *last_smallest)
+{
+	while (tmp != (stack->head_a))
+	{
+		if(*smallest > tmp->nbr)
+			*smallest = tmp->nbr;
+		tmp = tmp->next;
+	}
+	while (tmp->nbr != *smallest)
+		tmp = tmp->next;
+	tmp->rank = 0;
+	*last_smallest = *smallest;
+	while (tmp->nbr <= *smallest)
+		tmp = tmp->next;
+	*smallest = tmp->nbr;
+}
+
+void	ft_ranking(t_data *stack,int current, t_lst *tmp, int smallest)
+{
+	int		last_smallest;
+
+	ft_first(stack, &smallest, tmp,&last_smallest);
+	while (current != stack->size_a) 
+	{
+		tmp = stack->head_a->next;
+		if(smallest > stack->head_a->nbr && stack->head_a->nbr > last_smallest)
+			smallest = stack->head_a->nbr;
+		while (tmp != (stack->head_a))
+		{
+			if(smallest > tmp->nbr && tmp->nbr > last_smallest)
+				smallest = tmp->nbr;
+			tmp = tmp->next;
+		}
+		while (tmp->nbr != smallest)
+			tmp = tmp->next;
+		tmp->rank = current;
+		current++;
+		if (current == stack->size_a)
+			break;
+		last_smallest = smallest;
+		while (tmp->nbr <= smallest)
+			tmp = tmp->next;
+		smallest = tmp->nbr;
+	}
+}
+
+void	ft_count_size(t_data *stack)
+{
+	t_lst *tmp;
+	int count;
+
+	count = 0;
+	if (stack->head_a == NULL)
+		return;
+	tmp = stack->head_a->next;
+	count++;
+	while(stack->head_a != tmp)
+	{
+		tmp = tmp->next;
+		count++;
+	}
+	stack->size_a = count;
+	return;
+}
+int ft_nbrarg(t_data *stack, char **argv, int argc) // this for agrv argc type of input
 {
 	int pos = 1;
 
 	while (pos < argc)
 	{
-		if (ft_stringarg(head,argv[pos],0,0) == -1)
+		if (ft_stringarg(&stack->head_a, argv[pos],0,0) == -1)
 			return (-1);
 		pos++;
 	}
+	ft_count_size(stack);
+	if (stack->size_a == 1)
+		return (0);
+	if (stack->size_a == 0)
+		return (-1);
+	ft_ranking(stack, 1, stack->head_a->next, stack->head_a->nbr);
 	return (1);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 int main(int arc, char **arv)
 {
-	t_lst *heada;
-	t_lst *headb;
-	t_lst *tmp;
-	t_lst *going;
-	int i;
-	t_lst *swap;
-	int smalles;
+	t_data *stack = malloc(sizeof(t_data));
 
-	heada = NULL;
-	if (ft_nbrarg(&heada, arv, arc) == -1)
+	stack->head_a = NULL;
+	stack->head_b = NULL;
+	stack->size_a = 0;
+	
+	if (ft_nbrarg(stack, arv, arc) == -1)
 	{
-		return(ft_free(&heada));
+		return(ft_free(&stack->head_a));
 	}
 
-	print_lst(heada);
+	print_lst(stack->head_a);
 }
 
 
