@@ -186,24 +186,24 @@ int ft_nbrarg(t_data *stack, char **argv, int argc) // this for agrv argc type o
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-int main(int arc, char **arv)
-{
-	t_data *stack = malloc(sizeof(t_data));
+// int main(int arc, char **arv)
+// {
+// 	t_data *stack = malloc(sizeof(t_data));
 
-	stack->head_a = NULL;
-	stack->head_b = NULL;
-	stack->size_a = 0;
+// 	stack->head_a = NULL;
+// 	stack->head_b = NULL;
+// 	stack->size_a = 0;
 	
-	if (ft_nbrarg(stack, arv, arc) == -1)
-	{
-		return(ft_free(&stack->head_a));
-	}
+// 	if (ft_nbrarg(stack, arv, arc) == -1)
+// 	{
+// 		return(ft_free(&stack->head_a));
+// 	}
 
-	print_lst(stack->head_a);
-	printf("----------------\n");
-	ft_selection(stack);
-	print_lst(stack->head_a);
-}
+// 	print_lst(stack->head_a);
+// 	printf("----------------\n");
+// 	ft_selection(stack);
+// 	print_lst(stack->head_a);
+// }
 
 
 

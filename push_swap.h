@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 18:57:06 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:05:34 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ typedef struct s_data
 	t_lst	*head_a;
 	t_lst	*head_b;
 	int		size_a;
+	int		size_b;
 }	t_data;
 
 // _------ playing with the linked list-----_
@@ -39,6 +40,7 @@ t_lst	*pop(t_lst **head);
 void	add_front(t_lst **head, t_lst *new_node);
 void	print_lst(t_lst *lst);
 void	add_back(t_lst **head, t_lst *new_node);
+int		ft_free(t_lst **head);
 
 // ++++++++ parser +++++++
 int ft_nbrarg(t_data *stack, char **argv, int argc);
@@ -56,5 +58,14 @@ void	swap(t_lst **head_a);
 void	sa(t_lst **head_a);
 void	sb(t_lst **head_b);
 void	ss(t_lst **head_a, t_lst  **head_b);
+
+// ++++++++++ algos function +++++
+int ft_shortess_path(t_data *stack, int position);
+void ft_selection(t_data *stack);
+int	ft_find_pos_max(t_data *stack);
+void chunk_sort_phase1(t_data *stack);
+int posi(t_data *stack, int limit);
+void chunk_sort_phase2(t_data *stack);
+void chunk_sort(t_data *stack);
 
 #endif

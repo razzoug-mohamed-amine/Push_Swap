@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:50:41 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/10 15:52:08 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:38:38 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,10 +114,12 @@ void print_lst(t_lst *lst)
 		return;
 	}
 	show = lst->next;
-	printf("%d\n", lst->nbr);
+	printf("nbr : %d\n", lst->nbr);
+	// printf("rank : %d\n", lst->rank);
 	while (show != lst)
 	{
-		printf("%d\n", show->nbr);
+		printf("nbr : %d\n", show->nbr);
+		// printf("this rank : %d\n", show->rank);
 		show = show->next;
 	}
 	 // print with prev

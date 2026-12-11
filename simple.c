@@ -18,7 +18,6 @@ int ft_shortess_path(t_data *stack, int position)
 }
 
 
-
 void ft_selection(t_data *stack)
 {
 	int position;
