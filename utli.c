@@ -1,5 +1,7 @@
 #include "push_swap.h"
 #include <stdio.h>
+void ft_selection(t_data *stack);
+
 int ft_free(t_lst **head)
 {
 	ft_lst_clear(head);
@@ -54,6 +56,7 @@ int ft_atoi(char *str, int *i, int *n, int sign)
 	return (nmb);
 }
 // this checks the malloc the atoi return and the checker return if someone failed
+
 int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign) 
 {
 	int nbr;
@@ -72,6 +75,7 @@ int ft_figure_it_out_man(t_lst **head, char *str, int *i, int sign)
 	add_back(head,new_node);
 	return (1);
 }
+
 // this skips the basically you give her a string takes the number converse it and put it in the list with the help of other functions
 int ft_stringarg(t_lst **head, char *str, int i, int n)
 {
@@ -169,6 +173,9 @@ int ft_nbrarg(t_data *stack, char **argv, int argc) // this for agrv argc type o
 			return (-1);
 		pos++;
 	}
+
+
+	
 	ft_count_size(stack);
 	if (stack->size_a == 1)
 		return (0);
@@ -192,6 +199,9 @@ int main(int arc, char **arv)
 		return(ft_free(&stack->head_a));
 	}
 
+	print_lst(stack->head_a);
+	printf("----------------\n");
+	ft_selection(stack);
 	print_lst(stack->head_a);
 }
 

@@ -14,18 +14,20 @@
 
 #include "../push_swap.h"
 
-void	pb(t_lst **headA, t_lst **headB)
+void	pb(t_data *stack)
 	{
-	if (!*headA)
+	if (!stack->head_a)
 		return ;
-	add_front(headB, pop(headA));
+	add_front(&stack->head_b, pop(&stack->head_a));
+	stack->size_a--;
 	write(1, "pb\n", 3);
 }
 
-void	pa(t_lst **headA, t_lst **headB)
+void	pa(t_data *stack)
 {
-	if (!*headB)
+	if (!stack->head_b)
 		return ;
-	add_front(headA, pop(headB));
+	add_front(&stack->head_a, pop(&stack->head_b));
+	stack->size_a++;
 	write(1, "pa\n", 3);
 }

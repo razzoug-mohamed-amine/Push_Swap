@@ -114,10 +114,10 @@ void print_lst(t_lst *lst)
 		return;
 	}
 	show = lst->next;
-	printf("%d\n", lst->rank);
+	printf("%d\n", lst->nbr);
 	while (show != lst)
 	{
-		printf("%d\n", show->rank);
+		printf("%d\n", show->nbr);
 		show = show->next;
 	}
 }
