@@ -100,6 +100,7 @@ t_lst *create_node(int n)
 	new_node->nbr = n;
 	new_node->next = new_node;
 	new_node->prev = new_node;
+	new_node->rank = 0;
 	return (new_node);
 }
 
