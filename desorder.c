@@ -6,13 +6,13 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:53:32 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/10 15:53:29 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:37:23 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	compute_disorder(t_data	*stack, int	i,int j)
+float	compute_disorder(t_data *stack, int i, int j)
 {
 	float	mistakes;
 	float	total_pairs;

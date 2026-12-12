@@ -6,16 +6,16 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 10:35:21 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/11 20:26:02 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:33:51 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	sqr(int n) // square roote
+int	sqr(int n)
 {
-	int i;
-	
+	int	i;
+
 	i = 1;
 	while (i * i <= n)
 	{
@@ -26,7 +26,7 @@ int	sqr(int n) // square roote
 	return (i);
 }
 
-int	ft_find_pos_max(t_data *stack) // it found the position of the biggest number
+int	ft_find_pos_max(t_data *stack)
 {
 	int		pos;
 	int		max_rank;
@@ -48,16 +48,16 @@ int	ft_find_pos_max(t_data *stack) // it found the position of the biggest numbe
 		}
 		if (node != NULL)
 		{
-			node = node->next;	
+			node = node->next;
 		}
 		pos++;
 	}
 	return (pos_max);
 }
 
-int posi(t_data *stack, int limit) // this function give us the position of the nbr smallesr then the limit
+int	posi(t_data *stack, int limit)
 {
-	t_lst *node;
+	t_lst	*node;
 	int		pos;
 
 	pos = 0;
@@ -74,8 +74,7 @@ int posi(t_data *stack, int limit) // this function give us the position of the 
 	return (-1);
 }
 
-// this functiond divied the list to chunks and pop it to the stack B
-void chunk_sort_phase1(t_data *stack)
+void	chunk_sort_phase1(t_data *stack)
 {
 	int		limit;
 	int		chunk_size;
@@ -84,66 +83,49 @@ void chunk_sort_phase1(t_data *stack)
 
 	pos = 0;
 	i = 0;
-
-	chunk_size = sqr(stack->size_a); // equation of get chunks size(that mean how many chunks the list can make) we took square root sizeof(lis (stack A)) 
-	limit = chunk_size; // this is limit of rank that the chunk compose
+	chunk_size = sqr(stack->size_a) * 2;
+	limit = chunk_size;
 	while (stack->size_a)
 	{
-		if (stack->size_b < limit) // to know that the chunk is poped to the stack b and move to other chunk
+		if (stack->size_b < limit)
 		{
 			i = 0;
-			pos = posi(stack, limit); // we git the position of the node that has smallest ranked then limit
+			pos = posi(stack, limit);
 			while (i < pos)
 			{
-				ra(&stack->head_a); // rules say that if we rotate n = position time we git the number to the top
+				ra(&stack->head_a);
 				i++;
 			}
 			pb(stack);
 		}
 		else
-			limit += chunk_size; // we add chunk size to move to the next chunks
+			limit += chunk_size;
 	}
 }
 
-void chunk_sort_phase2(t_data *stack) // this function take the biggest number and then pushed to the stack A
+void	chunk_sort_phase2(t_data *stack, int pos_max, int i)
 {
-	int pos_max;
-	int i;
-
-	pos_max = 0;
-	i = 0;
 	while (stack->size_b)
 	{
 		i = 0;
-		pos_max = ft_find_pos_max(stack); // we found position of the biggest number and decise wish best operation that we need to do to gited at the top of stack b then push it
+		pos_max = ft_find_pos_max(stack);
 		if (pos_max <= stack->size_b / 2)
 		{
-			while (i < pos_max)
-			{
+			while (i++ < pos_max)
 				rb(&stack->head_b);
-				i++;
-			}
 			pa(stack);
 		}
 		else
 		{
-			while (i < stack->size_b - pos_max)
-			{
+			while (i++ < stack->size_b - pos_max)
 				rrb(&stack->head_b);
-				i++;
-			}
 			pa(stack);
 		}
 	}
 }
 
-void chunk_sort(t_data *stack)
+void	chunk_sort(t_data *stack)
 {
 	chunk_sort_phase1(stack);
-	chunk_sort_phase2(stack);
+	chunk_sort_phase2(stack, 0, 0);
 }
-
-// basicly the chunking sort has two phase phase one it check the 
-// stack a and send chunk of nbr then it find biggest number and send it to the back to the stack a
-
-

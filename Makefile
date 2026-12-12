@@ -4,7 +4,7 @@ SRC = operation/push.c  operation/reverse_rotation.c  operation/rotation.c  oper
 likedlist.c  utli.c desorder.c main.c medium.c
 
 NAME = push_swap
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror
 CC = cc
 OBJCS = $(SRC:.c=.o)
 HEADER = push_swap.h

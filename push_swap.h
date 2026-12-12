@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/11 18:05:34 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:54:08 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	add_back(t_lst **head, t_lst *new_node);
 int		ft_free(t_lst **head);
 
 // ++++++++ parser +++++++
-int ft_nbrarg(t_data *stack, char **argv, int argc);
+int	ft_nbrarg(t_data *stack, char **argv, int argc);
 
 // +++++++++ operation +++++
 void	ra(t_lst **head);
@@ -60,12 +60,12 @@ void	sb(t_lst **head_b);
 void	ss(t_lst **head_a, t_lst  **head_b);
 
 // ++++++++++ algos function +++++
-int ft_shortess_path(t_data *stack, int position);
-void ft_selection(t_data *stack);
-int	ft_find_pos_max(t_data *stack);
-void chunk_sort_phase1(t_data *stack);
-int posi(t_data *stack, int limit);
-void chunk_sort_phase2(t_data *stack);
-void chunk_sort(t_data *stack);
+int		ft_shortess_path(t_data *stack, int position);
+void	ft_selection(t_data *stack);
+int		ft_find_pos_max(t_data *stack);
+void	chunk_sort_phase1(t_data *stack);
+int		posi(t_data *stack, int limit);
+void	chunk_sort_phase2(t_data *stack, int pos_max, int i);
+void	chunk_sort(t_data *stack);
 
 #endif

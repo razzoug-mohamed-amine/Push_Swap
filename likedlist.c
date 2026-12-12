@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:50:41 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/11 17:38:38 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:40:37 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	add_front(t_lst **head, t_lst *new_node)
 {
 	if (!*head)
 	{
-		(*head)= new_node;
-		return;
+		(*head) = new_node;
+		return ;
 	}
 	new_node->next = *head;
 	new_node->prev = (*head)->prev;
@@ -25,7 +25,6 @@ void	add_front(t_lst **head, t_lst *new_node)
 	(*head)->prev = new_node;
 	(*head) = new_node;
 }
-///badr added this
 
 void	add_back(t_lst **head, t_lst *new_node)
 {
@@ -39,8 +38,6 @@ void	add_back(t_lst **head, t_lst *new_node)
 	new_node->next = (*head);
 	(*head)->prev = new_node;
 }
-///
-
 
 t_lst *pop(t_lst **head)
 {
@@ -65,13 +62,12 @@ t_lst *pop(t_lst **head)
 	return (poped_node);
 }
 
-
 void	ft_lst_clear(t_lst **head)
 {
 	t_lst	*tmp1;
 	t_lst	*tmp2;
 
-	if (*head == NULL) // there was a bug here where head head is always true so your last condition makes your function do nothing the only thing i had to do is remove it
+	if (*head == NULL)
 		return ;
 	else if ((*head) == (*head)->next)
 	{
@@ -115,22 +111,10 @@ void print_lst(t_lst *lst)
 	}
 	show = lst->next;
 	printf("nbr : %d\n", lst->nbr);
-	// printf("rank : %d\n", lst->rank);
 	while (show != lst)
 	{
 		printf("nbr : %d\n", show->nbr);
-		// printf("this rank : %d\n", show->rank);
 		show = show->next;
 	}
-	 // print with prev
-// 	printf("+++++++++++++++Print with prev+++++++++++\n");
-// 	show = lst->prev;
-// 	i = 0;
-// 	while (i < n)
-// 	{
-// 		printf("%d\n", show->nbr);
-// 		show = show->prev;
-// 		i++;
-// 	}
 }
 
