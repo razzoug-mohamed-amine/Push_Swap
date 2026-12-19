@@ -1,13 +1,10 @@
-#^!!!!!!!!!^this is just a beta Makefile :) ^!!!!!!!!!^
-
-SRC = operation/push.c  operation/reverse_rotation.c  operation/rotation.c  operation/swap.c \
-likedlist.c  utli.c desorder.c main.c medium.c
-
-NAME = push_swap
-CFLAGS = -Wall -Wextra -Werror
+SRC = linkedlist.c revers_rotation_bonus.c rotation_bonus.c push_bonus.c main_bonus.c swap_bonus.c parser.c ft_is.c desorder.c \
+get_next_line/get_next_line.c  get_next_line/get_next_line_utils.c check.c 
+NAME = checker
+CFLAGS = -Wall -Wextra -Werror -g
 CC = cc
 OBJCS = $(SRC:.c=.o)
-HEADER = push_swap.h
+HEADER = push_swap_bonus.h
 
 all : $(NAME)
 
