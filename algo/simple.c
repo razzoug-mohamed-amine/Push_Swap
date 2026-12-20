@@ -1,6 +1,6 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
-int ft_shortess_path(t_data *stack, int position)
+static int ft_shortess_path(t_data *stack, int position)
 {
 	t_lst	*tmp;
 	int		counter;
@@ -17,9 +17,7 @@ int ft_shortess_path(t_data *stack, int position)
 	return (0);
 }
 
-
-
-void ft_selection(t_data *stack)
+void ft_selection(t_data *stack, t_op *opera)
 {
 	int position;
 
@@ -28,13 +26,13 @@ void ft_selection(t_data *stack)
 	{
 			if (ft_shortess_path(stack, position) == 1)
 				while (stack->head_a->rank != position)
-					ra(&stack->head_a);
+					ra(stack, opera);
 			else
 				while (stack->head_a->rank != position)
-					rra(&stack->head_a);
+					rra(stack, opera);
 			position++;
-			pb(stack);	
+			pb(stack, opera);	
 	}
 	while (stack->head_b != NULL)
-		pa(stack);
+		pa(stack, opera);
 }

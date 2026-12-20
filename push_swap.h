@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/09 18:57:06 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:05:34 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #define PUSH_SWAP_H
 
 #include <stdlib.h>
-#include <stdio.h>
 #include <unistd.h>
 
 typedef struct s_lst
@@ -30,31 +29,82 @@ typedef struct s_data
 	t_lst	*head_a;
 	t_lst	*head_b;
 	int		size_a;
+	int		size_b;
 }	t_data;
 
+typedef struct s_op
+{
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+	int pa;
+	int pb;
+	int sa;
+	int sb;
+	int ss;
+}	t_op;
+
+typedef struct s_flag
+{
+	int bench;
+	int simple;
+	int medium;
+	int complex; 
+	int adaptive;
+} t_flag;
+
+
 // _------ playing with the linked list-----_
-t_lst	*create_node(int n);
-void	ft_lst_clear(t_lst **head);
-t_lst	*pop(t_lst **head);
-void	add_front(t_lst **head, t_lst *new_node);
-void	print_lst(t_lst *lst);
-void	add_back(t_lst **head, t_lst *new_node);
+t_lst	*ft_newlst(int n);
+void	ft_add_front(t_lst **head, t_lst *new_node);
+void	ft_add_back(t_lst **head, t_lst *new_node);
+void	ft_exit(t_data *stack);
+void	ft_stop(t_data *stack);
+void 	ft_lstclear(t_lst **head);
 
 // ++++++++ parser +++++++
-int ft_nbrarg(t_data *stack, char **argv, int argc);
+
+void	ft_nbrarg(t_data *stack, char **argv, int argc, t_flag *flags);
+int 	ft_stringarg(t_data *stack, char *str, int i, int n);
+int 	ft_atoi(char *str, int *i, int *n, int sign);
+int		ft_flag(char *str, t_flag *flags);
 
 // +++++++++ operation +++++
-void	ra(t_lst **head);
-void	rb(t_lst **head);
-void	rr(t_lst **headA, t_lst **headB);
-void	rra(t_lst **head);
-void	rrb(t_lst **head);
-void	rrr(t_lst **headA, t_lst **headB);
-void	pb(t_data *stack);
-void	pa(t_data *stack);
-void	swap(t_lst **head_a);
-void	sa(t_lst **head_a);
-void	sb(t_lst **head_b);
-void	ss(t_lst **head_a, t_lst  **head_b);
+
+void ra(t_data *stack, t_op *opera);
+void rb(t_data *stack, t_op *opera);
+void  rr(t_data *stack, t_op *opera);
+void rra(t_data *stack, t_op *opera);
+void rrb(t_data *stack, t_op *opera);
+void  rrr(t_data *stack, t_op *opera);
+void pb(t_data *stack, t_op *opera);
+void pa(t_data *stack, t_op *opera);
+void sa(t_data *stack, t_op *opera);
+void sb(t_data *stack, t_op *opera);
+void ss(t_data *stack, t_op *opera);
+
+// ++++++++++ algos function +++++
+
+void	ft_selection(t_data *stack, t_op *opera);
+void	chunk_sort(t_data *stack, t_op *opera);
+void	ft_radix(t_data *stack, int nbr, int rotations, t_op *opera);
+void	ft_adaptive(t_data *stack, t_op *opera, float digit);
+void	ft_bench(t_op *opera, int digit, int strategy, float disorder);
+
+// +++++++++ organizing
+
+void	ft_checker(t_data *stack, char *str, int *i, int sign);
+void	ft_ranking(t_data *stack);
+int		ft_check_double(t_lst *head, int nmb);
+int		ft_strcmp(char *str1, char *str2);
+int		ft_check_flags(t_flag *flags);
+
+
+// ++++++++++++ disorder
+
+float	compute_disorder(t_data	*stack, int	i, float mistakes, float total_pairs);
 
 #endif
