@@ -3,18 +3,18 @@
 void ft_print_strategy(int strategy ,float digit)
 {
 	if (strategy == 8)
-		write(1, "Simple / O(n^2)\n", 15);
-	if (strategy == 6)
-		write(1, "Medium / O(n√n)\n", 15);
-	if (strategy == 4)
-		write(1, "Complex / O(n log n)\n", 20);
-	if (strategy == 2 || strategy == 0)
+		write(1, "Simple / O(n^2)\n", 16);
+	else if (strategy == 6)
+		write(1, "Medium / O(n√n)\n", 16);
+	else if (strategy == 4)
+		write(1, "Complex / O(n log n)\n", 21);
+	else if (strategy == 2 || strategy == 0)
 	{
 		if (digit <= 0.2)
 			write(1, "Adaptive / O(n^2)\n", 18);
-		if (digit > 0.2 && digit <= 0.5)
+		else if (digit > 0.2 && digit <= 0.5)
 			write(1, "Adaptive / O(n√n)\n", 18);
-		if (digit > 0.5)
+		else if (digit > 0.5)
 			write(1, "Adaptive / O(n log n)\n", 22);
 	}
 }
@@ -70,7 +70,7 @@ void	ft_bench(t_op *opera, int digit, int strategy, float disorder)
 		write(1, &c, 1);
 		digit = digit % i;
 		i = i / 10;
-		if (i == 100)
+		if (i == 10)
 			write(1, ".", 1);
 	}
 	write(1, "%\n[bench] stratery:  ", 21);
