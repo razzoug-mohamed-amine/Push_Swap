@@ -1,0 +1,5 @@
+[bench] disoder:  48.45%
+[bench] stratery:  Adaptive / O(n√n)
+[bench] total_ops:  8083
+[bench] sa:  0  sb:  0  ss:  0  pa:  500  pb:  500
+[bench] ra:  5003  rb:  1030  rr:  0  rra:  500  rrb:  1050  rrr:  0
