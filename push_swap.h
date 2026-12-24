@@ -52,12 +52,12 @@ typedef struct s_flag
 	int bench;
 	int simple;
 	int medium;
-	int complex; 
+	int complex;
 	int adaptive;
 } t_flag;
 
-
 // _------ playing with the linked list-----_
+
 t_lst	*ft_newlst(int n);
 void	ft_add_front(t_lst **head, t_lst *new_node);
 void	ft_add_back(t_lst **head, t_lst *new_node);
@@ -93,6 +93,8 @@ void	chunk_sort(t_data *stack, t_op *opera);
 void	ft_radix(t_data *stack, int nbr, int rotations, t_op *opera);
 void	ft_adaptive(t_data *stack, t_op *opera, float digit);
 void	ft_bench(t_op *opera, int digit, int strategy, float disorder);
+void	ft_five_elements(t_data *stack , t_op *opera);
+void	ft_three_elements(t_data *stack, t_op *opera);
 
 // +++++++++ organizing
 

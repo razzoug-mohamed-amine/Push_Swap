@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   desorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
+/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:53:32 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/10 15:53:29 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/24 17:27:44 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	compute_disorder(t_data	*stack, int	i, float mistakes, float total_pairs)
+float	compute_disorder(t_data	*stack, int i, float mistakes, float pairs)
 {
 	int		j;
 	t_lst	*tmp1;
@@ -26,7 +26,7 @@ float	compute_disorder(t_data	*stack, int	i, float mistakes, float total_pairs)
 		j = i + 1;
 		while (j <= stack->size_a - 1)
 		{
-			total_pairs++;
+			pairs++;
 			if (tmp->nbr > tmp1->nbr)
 				mistakes++;
 			tmp1 = tmp1->next;
@@ -35,5 +35,5 @@ float	compute_disorder(t_data	*stack, int	i, float mistakes, float total_pairs)
 		i++;
 		tmp = tmp->next;
 	}
-	return (mistakes / total_pairs);
+	return (mistakes / pairs);
 }

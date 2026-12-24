@@ -1,14 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parcing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/24 17:37:40 by  babounah         #+#    #+#             */
+/*   Updated: 2026/12/24 17:41:28 by  babounah        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int ft_atoi(char *str, int *i, int *n, int sign)
+int	ft_atoi(char *str, int *i, int *n, int sign)
 {
-	ssize_t nmb;
-	ssize_t nmb2;
+	ssize_t	nmb;
+	ssize_t	nmb2;
 
 	nmb = 0;
 	if (str[*i] == '+' || str[*i] == '-')
 		(*i)++;
-	while(str[*i])
+	while (str[*i])
 	{
 		if (str[*i] >= '0' && str[*i] <= '9')
 		{
@@ -18,8 +30,8 @@ int ft_atoi(char *str, int *i, int *n, int sign)
 				*n = -1;
 		}
 		else if ((str[*i] == 32) || (str[*i] >= 9 && str[*i] <= 13))
-			break;
-		else 
+			break ;
+		else
 			*n = -1;
 		(*i)++;
 	}
@@ -29,23 +41,32 @@ int ft_atoi(char *str, int *i, int *n, int sign)
 	return (nmb);
 }
 
-int ft_stringarg(t_data *stack, char *str, int i, int n)
+int	ft_stringarg(t_data *stack, char *str, int i, int n)
 {
+	int	o;
+
+	o = 0;
 	if (!*str)
 		ft_exit(stack);
 	while (str[i] && n != -1)
 	{
 		while ((str[i] == 32) || (str[i] >= 9 && str[i] <= 13))
 			i++;
-		if (str[i] == '-'  && (str[i + 1] >= '0' && str[i + 1] <= '9'))
-			ft_checker(stack, str, &i, -1);
-		else if (str[i] == '+'  && (str[i + 1] >= '0' && str[i + 1] <= '9'))
-			ft_checker(stack, str, &i, 1);
-		else if (str[i] >= '0' && str[i] <= '9')
-			ft_checker(stack, str, &i, 1);
-        else if (str[i] != '\0')
-			ft_exit(stack); // this for now just so we can know that an error acurade 
+		if (str[i] != '\0')
+		{
+			if (str[i] == '-' && (str[i + 1] >= '0' && str[i + 1] <= '9'))
+				ft_checker(stack, str, &i, -1);
+			else if (str[i] == '+' && (str[i + 1] >= '0' && str[i + 1] <= '9'))
+				ft_checker(stack, str, &i, 1);
+			else if (str[i] >= '0' && str[i] <= '9')
+				ft_checker(stack, str, &i, 1);
+			o++;
+		}
+		if (str[i] && ((str[i] != 32) && (!(str[i] >= 9 && str[i] <= 13))))
+			ft_exit(stack);
 	}
+	if (o == 0)
+		ft_exit(stack);
 	return (1);
 }
 
@@ -61,21 +82,23 @@ int	ft_flag(char *str, t_flag *flags)
 		flags->bench++;
 	else if (ft_strcmp(str, "--adaptive") == 1)
 		flags->adaptive++;
-	else 
+	else
 		return (-1);
-	return (1); 
+	return (1);
 }
 
 void	ft_nbrarg(t_data *stack, char **argv, int argc, t_flag *flags)
 {
-	int pos = 1;
-	int n = 1;
+	int	pos;
+	int	n;
 
+	pos = 1;
+	n = 1;
 	while (pos < argc)
 	{
 		if (argv[pos][0] == '-' && argv[pos][1] == '-')
 			n = ft_flag(argv[pos], flags);
-		else if (ft_stringarg(stack, argv[pos],0,0) == -1)
+		else if (ft_stringarg(stack, argv[pos], 0, 0) == -1)
 			ft_exit(stack);
 		pos++;
 		if (n == -1)
