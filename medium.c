@@ -6,7 +6,7 @@
 /*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 10:35:21 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 17:50:02 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 00:24:13 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,7 +125,7 @@ void	chunk_sort(t_data *stack, t_op *opera)
 	while (i * i <= stack->size_a)
 	{
 		if (i * i == stack->size_a)
-			break;
+			break ;
 		i++;
 	}
 	chunk_sort_phase1(stack, opera, i);

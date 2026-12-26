@@ -6,7 +6,7 @@
 /*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:18:55 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/24 13:37:58 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/25 22:16:01 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,7 @@ char	*ft_checker_bonus(t_data *stack)
 	while (1)
 	{
 		tmp = get_next_line(0, stack);
-		if (tmp == NULL)
-			continue ;
-		else if (tmp[0] == '\0')
+		if (tmp[0] == '\0')
 			break ;
 		else if (ft_check_opera(tmp))
 		{

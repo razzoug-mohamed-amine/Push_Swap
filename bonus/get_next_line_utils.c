@@ -6,7 +6,7 @@
 /*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:54:24 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/24 13:38:03 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/25 22:05:59 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ char	*ft_strjoin(char *s1, char *s2, t_data *stack)
 	size_t	i;
 	size_t	n;
 
-	if (s1 == NULL && s2 == NULL)
-		return (NULL);
 	str = malloc(sizeof(char) * ((size_t)ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (str == NULL)
 		ft_error(s2, s1, stack);
@@ -53,7 +51,7 @@ char	*ft_strjoin(char *s1, char *s2, t_data *stack)
 		str[i] = s1[i];
 		i++;
 	}
-	while (s2 != NULL && s2[n])
+	while (s2[n])
 		str[i++] = s2[n++];
 	str[i] = '\0';
 	return (str);

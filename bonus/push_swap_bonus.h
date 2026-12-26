@@ -6,7 +6,7 @@
 /*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 18:41:17 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 02:28:15 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ void	ft_lstclear(t_lst **head);
 // ++++++++ parser +++++++
 
 void	ft_nbrarg(t_data *stack, char **argv, int argc);
-void		ft_stringarg(t_data *stack, char *str, int i);
-int		ft_atoi(char *str, int *i, int *n, int sign);
+void	ft_stringarg(t_data *stack, char *str, int i);
+int		ft_atoi(char *str, int *i, t_data *stack, int sign);
 
 // +++++++++ operation +++++
 
@@ -75,7 +75,7 @@ void	ss(t_data *stack);
 
 void	ft_checker(t_data *stack, char *str, int *i, int sign);
 void	ft_ranking(t_data *stack);
-int		ft_check_double(t_lst *head, int nmb);
+void	ft_check_double(t_lst *head, int nmb, t_data *stack);
 int		ft_strcmp(char *str1, char *str2);
 
 // ++++++++++++ checker

@@ -4,7 +4,7 @@ CC = cc
 
 FLAGS = -Wall -Werror -Wextra
 
-SRC = adaptive.c bench.c complex.c desorder.c list.c main.c medium.c organization.c \
+SRC = adaptive.c bench.c complex.c disorder.c list.c main.c medium.c organization.c \
 		parcing.c push.c rotating.c rrotating.c simple.c swape.c 
 
 OBJ = $(SRC:.c=.o)

@@ -6,28 +6,28 @@
 /*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:55:35 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/24 12:03:04 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 02:27:28 by  babounah        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-int	ft_check_double(t_lst *head, int nmb)
+void	ft_check_double(t_lst *head, int nmb, t_data *stack)
 {
 	t_lst	*tmp;
 
 	if (head == NULL)
-		return (1);
+		return ;
 	tmp = head->next;
 	if (head->nbr == nmb)
-		return (-1);
+		ft_exit(stack);
 	while (tmp != head)
 	{
 		if (tmp->nbr == nmb)
-			return (-1);
+			ft_exit(stack);
 		tmp = tmp->next;
 	}
-	return (1);
+	return ;
 }
 
 void	ft_checker(t_data *stack, char *str, int *i, int sign)
@@ -37,11 +37,8 @@ void	ft_checker(t_data *stack, char *str, int *i, int sign)
 	t_lst	*new_node;
 
 	n = 0;
-	nbr = ft_atoi(str, i, &n, sign);
-	if (n == -1)
-		ft_exit(stack);
-	if (ft_check_double(stack->head_a, nbr) == -1)
-		ft_exit(stack);
+	nbr = ft_atoi(str, i, stack, sign);
+	ft_check_double(stack->head_a, nbr, stack);
 	new_node = ft_newlst(nbr);
 	if (new_node == NULL)
 		ft_exit(stack);
