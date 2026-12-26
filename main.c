@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:00:42 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 17:59:46 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 13:17:43 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ int	main(int arc, char **arv)
 	nbr = ft_check_flags(&flags);
 	if (nbr == -1)
 		ft_exit(stack);
-	digit = compute_disorder(stack, 0, 0, 0);
+	digit = compute_disorder(stack, 0, 0);
 	if (digit != 0.00)
 		ft_algo_chooser(stack, &opera, nbr, digit);
 }

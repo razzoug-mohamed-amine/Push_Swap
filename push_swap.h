@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/11 18:05:34 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:50:50 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <stdlib.h>
 #include <unistd.h>
+#include <stdio.h>
 
 typedef struct s_lst
 {
@@ -107,6 +108,6 @@ int		ft_check_flags(t_flag *flags);
 
 // ++++++++++++ disorder
 
-float	compute_disorder(t_data	*stack, int	i, float mistakes, float total_pairs);
+float	compute_disorder(t_data	*stack, float mistakes, float total_pairs);
 
 #endif

@@ -3,37 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   desorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:53:32 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 17:27:44 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 11:58:25 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	compute_disorder(t_data	*stack, int i, float mistakes, float pairs)
+float	compute_disorder(t_data	*stack, float mistakes, float pairs)
 {
-	int		j;
+	t_lst	*tmp2;
 	t_lst	*tmp1;
-	t_lst	*tmp;
 
-	tmp = stack->head_a;
-	j = 0;
-	while (i <= stack->size_a - 1)
+	tmp1 = stack->head_a;
+	while (tmp1 != stack->head_a->prev)
 	{
-		tmp1 = tmp->next;
-		j = i + 1;
-		while (j <= stack->size_a - 1)
+		tmp2 = tmp1->next;
+		while (tmp2 != stack->head_a)
 		{
 			pairs++;
-			if (tmp->nbr > tmp1->nbr)
+			if (tmp1->nbr > tmp2->nbr)
 				mistakes++;
-			tmp1 = tmp1->next;
-			j++;
+			tmp2 = tmp2->next;
 		}
-		i++;
-		tmp = tmp->next;
+		tmp1 = tmp1->next;
 	}
 	return (mistakes / pairs);
 }
+
