@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/27 19:24:42 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/27 21:07:10 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ typedef struct s_data
 	t_lst	*opera;
 }	t_data;
 
-enum s_op
+enum e_op
 {
 	e_ra,
 	e_rb,
