@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   organization.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 17:28:50 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/26 01:26:53 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 18:01:24 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,8 @@ void	ft_check_double(t_lst *head, int nmb, t_data *stack)
 void	ft_checker(t_data *stack, char *str, int *i, int sign)
 {
 	int		nbr;
-	int		n;
 	t_lst	*new_node;
 
-	n = 0;
 	nbr = ft_atoi(str, i, stack, sign);
 	ft_check_double(stack->head_a, nbr, stack);
 	new_node = ft_newlst(nbr);
@@ -52,6 +50,8 @@ void	ft_ranking(t_data *stack)
 	t_lst	*tmp2;
 	int		rotations;
 
+	if (stack->size_a <= 1)
+		return ;
 	rotations = stack->size_a;
 	tmp1 = stack->head_a;
 	while (rotations--)

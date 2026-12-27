@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:14:32 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/24 13:38:38 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 20:05:25 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	ft_add_front(t_lst **head, t_lst *new)
 
 void	pa(t_data *stack)
 {
-	if (stack->size_b == 0)
+	if (stack->head_b == NULL)
 		return ;
 	ft_add_front(&stack->head_a, ft_extract(&stack->head_b));
 	stack->size_a++;
@@ -58,7 +58,7 @@ void	pa(t_data *stack)
 
 void	pb(t_data *stack)
 {
-	if (stack->size_a == 0)
+	if (stack->head_a == NULL)
 		return ;
 	ft_add_front(&stack->head_b, ft_extract(&stack->head_a));
 	stack->size_a--;

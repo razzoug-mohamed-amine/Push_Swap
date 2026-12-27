@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 10:35:21 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/26 00:24:13 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 16:17:48 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,19 +66,15 @@ static void	chunk_sort_phase1(t_data *stack, t_op *opera, int chunk_size)
 	int	i;
 	int	pos;
 
-	pos = 0;
 	limit = 0;
-	i = 0;
 	while (stack->size_a)
 	{
+		i = 0;
 		if (stack->size_b < limit)
 		{
 			pos = posi(stack, limit);
-			while (i < pos)
-			{
+			while (i++ < pos)
 				ra(stack, opera);
-				i++;
-			}
 			pb(stack, opera);
 		}
 		else
@@ -99,7 +95,6 @@ static void	chunk_sort_phase2(t_data *stack, t_op *opera, int pos_max, int i)
 				rb(stack, opera);
 				i++;
 			}
-			pa(stack, opera);
 		}
 		else
 		{
@@ -108,8 +103,8 @@ static void	chunk_sort_phase2(t_data *stack, t_op *opera, int pos_max, int i)
 				rrb(stack, opera);
 				i++;
 			}
-			pa(stack, opera);
 		}
+		pa(stack, opera);
 	}
 }
 

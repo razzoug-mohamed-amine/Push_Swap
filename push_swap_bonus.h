@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bonus.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/26 02:28:15 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 19:24:42 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,23 @@ typedef struct s_data
 	t_lst	*head_b;
 	int		size_a;
 	int		size_b;
+	t_lst	*opera;
 }	t_data;
 
+enum s_op
+{
+	e_ra,
+	e_rb,
+	e_rr,
+	e_rra,
+	e_rrb,
+	e_rrr,
+	e_pa,
+	e_pb,
+	e_sa,
+	e_sb,
+	e_ss
+};
 // _------ playing with the linked list-----_
 
 char	*get_next_line(int fd, t_data *stack);
@@ -79,7 +94,7 @@ void	ft_check_double(t_lst *head, int nmb, t_data *stack);
 int		ft_strcmp(char *str1, char *str2);
 
 // ++++++++++++ checker
-char	*ft_checker_bonus(t_data *stack);
-void	ft_use_str(char *str, t_data *stack);
+void	ft_checker_bonus(t_data *stack);
+void	ft_use_opera(t_data *stack);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 13:51:14 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/24 13:52:33 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 18:10:45 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,18 @@ void	ft_five_elements(t_data *stack, t_op *opera)
 
 void	ft_three_elements(t_data *stack, t_op *opera)
 {
-	t_lst	*tmp1;
-	t_lst	*tmp2;
+	t_lst	*second_node;
+	t_lst	*third_node;
 
-	tmp1 = stack->head_a->next;
-	tmp2 = tmp1->next;
-	if (stack->head_a->nbr > tmp1->nbr && stack->head_a->nbr > tmp2->nbr)
+	second_node = stack->head_a->next;
+	third_node = second_node->next;
+	if (stack->head_a->nbr > second_node->nbr
+		&& stack->head_a->nbr > third_node->nbr)
 		ra(stack, opera);
-	else if (tmp1->nbr > tmp2->nbr)
+	else if (second_node->nbr > third_node->nbr)
 		rra(stack, opera);
-	tmp1 = stack->head_a->next;
-	if (stack->head_a->nbr > tmp1->nbr)
+	second_node = stack->head_a->next;
+	if (stack->head_a->nbr > second_node->nbr)
 		sa(stack, opera);
 }
 

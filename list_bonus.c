@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:13:28 by babounah          #+#    #+#             */
-/*   Updated: 2026/12/24 13:38:16 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 19:08:53 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ t_lst	*ft_newlst(int content)
 	return (lst);
 }
 
+
 void	ft_lstclear(t_lst **head)
 {
 	t_lst	*tmp;
@@ -68,6 +69,7 @@ void	ft_exit(t_data *stack)
 	{
 		ft_lstclear(&stack->head_a);
 		ft_lstclear(&stack->head_b);
+		ft_lstclear(&stack->opera);
 	}
 	write(2, "Error\n", 6);
 	free(stack);

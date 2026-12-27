@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:00:42 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 17:59:46 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 18:03:52 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,17 @@ void	ft_algo_chooser(t_data *stack, t_op *opera, int nbr, float digit)
 		bench = 1;
 		nbr--;
 	}
-	if (nbr == 8)
-		ft_selection(stack, opera);
-	if (nbr == 6)
-		chunk_sort(stack, opera);
-	if (nbr == 4)
-		ft_radix(stack, stack->size_a - 1, 0, opera);
-	if (nbr == 2 || nbr == 0)
-		ft_adaptive(stack, opera, digit);
+	if (digit != 0.00)
+	{
+		if (nbr == 8)
+			ft_selection(stack, opera);
+		if (nbr == 6)
+			chunk_sort(stack, opera);
+		if (nbr == 4)
+			ft_radix(stack, stack->size_a - 1, 0, opera);
+		if (nbr == 2 || nbr == 0)
+			ft_adaptive(stack, opera, digit);
+	}
 	if (bench == 1)
 		ft_bench(opera, digit * 10000, nbr, digit);
 }
@@ -84,6 +87,10 @@ int	main(int arc, char **arv)
 	if (nbr == -1)
 		ft_exit(stack);
 	digit = compute_disorder(stack, 0, 0, 0);
-	if (digit != 0.00)
-		ft_algo_chooser(stack, &opera, nbr, digit);
+	if (stack->size_a >= 0 && nbr == 0 && digit == 0.00)
+		ft_stop(stack);
+	if (stack->size_a == 0 && nbr > 0)
+		ft_exit(stack);
+	ft_algo_chooser(stack, &opera, nbr, digit);
+	ft_stop(stack);
 }

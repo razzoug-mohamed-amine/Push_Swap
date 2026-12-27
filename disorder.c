@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   desorder.c                                         :+:      :+:    :+:   */
+/*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:53:32 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/24 17:27:44 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/26 20:19:32 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ float	compute_disorder(t_data	*stack, int i, float mistakes, float pairs)
 	t_lst	*tmp1;
 	t_lst	*tmp;
 
+	if (stack->size_a <= 1)
+		return (0);
 	tmp = stack->head_a;
 	j = 0;
 	while (i <= stack->size_a - 1)

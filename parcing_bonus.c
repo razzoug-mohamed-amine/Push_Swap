@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parcing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:57:37 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/26 01:33:30 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 20:13:52 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,16 +69,14 @@ void	ft_stringarg(t_data *stack, char *str, int i)
 void	ft_nbrarg(t_data *stack, char **argv, int argc)
 {
 	int	pos;
-	int	n;
 
 	pos = 1;
-	n = 1;
 	while (pos < argc)
 	{
 		ft_stringarg(stack, argv[pos], 0);
 		pos++;
 	}
-	if (stack->size_a <= 1)
+	if (stack->size_a == 0)
 		ft_stop(stack);
 	ft_ranking(stack);
 	return ;

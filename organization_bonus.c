@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   organization.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:55:35 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/26 02:27:28 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/27 19:10:34 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,8 @@ void	ft_check_double(t_lst *head, int nmb, t_data *stack)
 void	ft_checker(t_data *stack, char *str, int *i, int sign)
 {
 	int		nbr;
-	int		n;
 	t_lst	*new_node;
 
-	n = 0;
 	nbr = ft_atoi(str, i, stack, sign);
 	ft_check_double(stack->head_a, nbr, stack);
 	new_node = ft_newlst(nbr);
