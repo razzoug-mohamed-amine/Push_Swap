@@ -21,12 +21,15 @@ all : $(NAME)
 bonus : $(NAME_BONUS)
 
 $(NAME) : $(OBJ)
-	$(CC) $(FLAGS) -o $@ $^
+	$(CC) $(FLAGS) -o $@ $(OBJ)
 
 $(NAME_BONUS) : $(OBJ_BONUS)
-	$(CC) $(FLAGS) -o $@ $^
+	$(CC) $(FLAGS) -o $@ $(OBJ_BONUS)
 
-%.o : %.c 
+$(OBJ): %.o : %.c push_swap.h
+	$(CC) $(FLAGS) -c $< -o $@
+
+$(OBJ_BONUS): %.o : %.c push_swap_bonus.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 clean :
