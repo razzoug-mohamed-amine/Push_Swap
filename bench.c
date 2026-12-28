@@ -6,13 +6,13 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 13:30:28 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/27 18:16:23 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:43:28 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_print_strategy(int strategy, float digit)
+void	ft_print_strategy(int strategy, double digit)
 {
 	if (strategy == 8)
 		write(2, "Simple / O(n^2)\n", 16);
@@ -22,7 +22,7 @@ void	ft_print_strategy(int strategy, float digit)
 		write(2, "Complex / O(n log n)\n", 21);
 	else if (strategy == 2 || strategy == 0)
 	{
-		if (digit < 0.2 || digit == 1)
+		if (digit < 0.2)
 			write(2, "Adaptive / O(n^2)\n", 18);
 		else if (digit >= 0.2 && digit < 0.5)
 			write(2, "Adaptive / O(n√n)\n", 20);
@@ -67,7 +67,7 @@ void	ft_put_op(t_op *opera)
 	ft_putnbr(opera->rrr);
 }
 
-void	ft_print_disorder(int i, int digit, char c, float disorder)
+void	ft_print_disorder(int i, int digit, char c, double disorder)
 {
 	if (disorder == 1)
 		write(2, "100.00", 6);
@@ -87,7 +87,7 @@ void	ft_print_disorder(int i, int digit, char c, float disorder)
 	}
 }
 
-void	ft_bench(t_op *opera, int digit, int strategy, float disorder)
+void	ft_bench(t_op *opera, int digit, int strategy, double disorder)
 {
 	int	nbr;
 

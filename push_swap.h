@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  babounah <babounah@student.1337.ma>       +#+  +:+       +#+        */
+/*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:46:39 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/26 01:26:28 by  babounah        ###   ########.fr       */
+/*   Updated: 2026/12/28 18:45:17 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,8 @@ void	ss(t_data *stack, t_op *opera);
 void	ft_selection(t_data *stack, t_op *opera);
 void	chunk_sort(t_data *stack, t_op *opera);
 void	ft_radix(t_data *stack, int nbr, int rotations, t_op *opera);
-void	ft_adaptive(t_data *stack, t_op *opera, float digit);
-void	ft_bench(t_op *opera, int digit, int strategy, float disorder);
+void	ft_adaptive(t_data *stack, t_op *opera, double digit);
+void	ft_bench(t_op *opera, int digit, int strategy, double disorder);
 void	ft_five_elements(t_data *stack, t_op *opera);
 void	ft_three_elements(t_data *stack, t_op *opera);
 
@@ -106,6 +106,6 @@ int		ft_check_flags(t_flag *flags);
 
 // ++++++++++++ disorder
 
-float	compute_disorder(t_data *stack, int i, float mistakes, float pairs);
+double	compute_disorder(t_data *stack, int i, double mistakes, double pairs);
 
 #endif

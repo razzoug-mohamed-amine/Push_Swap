@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:00:42 by mrazzoug          #+#    #+#             */
-/*   Updated: 2026/12/27 18:03:52 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:44:44 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	ft_set_falue(t_data *stack, t_op *op, t_flag *flags)
 	flags->adaptive = 0;
 }
 
-void	ft_algo_chooser(t_data *stack, t_op *opera, int nbr, float digit)
+void	ft_algo_chooser(t_data *stack, t_op *opera, int nbr, double digit)
 {
 	int	bench;
 
@@ -76,7 +76,7 @@ int	main(int arc, char **arv)
 	t_op	opera;
 	t_flag	flags;
 	int		nbr;
-	float	digit;
+	double	digit;
 
 	stack = malloc(sizeof(t_data));
 	if (stack == NULL)

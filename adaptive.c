@@ -6,15 +6,15 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 13:29:49 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/27 18:16:04 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 22:01:40 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_adaptive(t_data *stack, t_op *opera, float digit)
+void	ft_adaptive(t_data *stack, t_op *opera, double digit)
 {
-	if (digit < 0.2 || digit == 1)
+	if (digit < 0.2)
 		ft_selection(stack, opera);
 	else if (digit >= 0.2 && digit < 0.5)
 		chunk_sort(stack, opera);
