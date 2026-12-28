@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:18:55 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/27 20:10:41 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 22:29:44 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,19 +52,16 @@ void	ft_checker_bonus(t_data *stack)
 		if (tmp[0] == '\0')
 			break ;
 		i = ft_check_opera(tmp);
+		free(tmp);
 		if (i != -1)
 		{
 			tmp2 = ft_newlst(i);
 			if (tmp2 == NULL)
-				ft_error(tmp, NULL, stack);
+				get_next_line(-1, stack);
 			ft_add_back(&stack->opera, tmp2);
 		}
 		else
-		{
-			free(tmp);
 			get_next_line(-1, stack);
-		}
-		free(tmp);
 	}
 	free(tmp);
 }
