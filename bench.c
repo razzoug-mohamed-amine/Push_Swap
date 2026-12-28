@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 13:30:28 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/28 18:43:28 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 22:59:00 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	ft_bench(t_op *opera, int digit, int strategy, double disorder)
 
 	write(2, "[bench] disorder:  ", 19);
 	ft_print_disorder(1000, digit, 'c', disorder);
-	write(2, "%\n[bench] stratery:  ", 21);
+	write(2, "%\n[bench] strategy:  ", 21);
 	ft_print_strategy(strategy, disorder);
 	nbr = opera->pa + opera->pb + opera->ra + opera->rb + opera->rr
 		+ opera->rra + opera->rrb + opera->rrr + opera->sa + opera->sb

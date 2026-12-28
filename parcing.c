@@ -6,7 +6,7 @@
 /*   By: mrazzoug <mrazzoug@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 17:37:40 by  babounah         #+#    #+#             */
-/*   Updated: 2026/12/28 17:39:25 by mrazzoug         ###   ########.fr       */
+/*   Updated: 2026/12/28 22:51:33 by mrazzoug         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	ft_atoi(char *str, int *i, t_data *stack, int sign)
 				|| (nmb > 2147483648 && sign == -1))
 				ft_exit(stack);
 		}
-		else if ((str[*i] == 32) || (str[*i] >= 9 && str[*i] <= 13))
+		else if (str[*i] == 32)
 			break ;
 		else
 			ft_exit(stack);
@@ -47,7 +47,7 @@ void	ft_stringarg(t_data *stack, char *str, int i)
 		ft_exit(stack);
 	while (str[i])
 	{
-		while ((str[i] == 32) || (str[i] >= 9 && str[i] <= 13))
+		while (str[i] == 32)
 			i++;
 		if (str[i] != '\0')
 		{
@@ -59,7 +59,7 @@ void	ft_stringarg(t_data *stack, char *str, int i)
 				ft_checker(stack, str, &i, 1);
 			o++;
 		}
-		if (str[i] && ((str[i] != 32) && (!(str[i] >= 9 && str[i] <= 13))))
+		if (str[i] && str[i] != 32)
 			ft_exit(stack);
 	}
 	if (o == 0)
