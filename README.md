@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mrazzoug, babounah.*
+*This activity has been created as part of the 42 curriculum by mrazzoug, babounah.*
 
 # push_swap
 
@@ -112,7 +112,7 @@ If there are no arguments, the program prints nothing. If the numbers are alread
 	- a number is bigger than INT_MAX or smaller than INT_MIN.
 	- a number is there two times.
 	- if the allocation failed.
-	- if something other then the parameter got typed
+	- an operation does not exist, or it is not written correctly.
 
 ```
 printf "rra\npb\nsa\nrra\npa\n" | ./checker 3 2 1 0
@@ -322,6 +322,6 @@ We worked with git, with one branch for each of us, and then we put everything i
 
 **babounah** used an AI assistant for :
 
-- **to fetch**: gather resources for how to implement the algorithams used.
-- **to learn**: helped explaining diffrent topics.
-- **to test**: to test multiples edges cases in the program.
+- **To find:** resources about how to implement the algorithms we used.
+- **To learn:** explanations of different topics.
+- **To test:** multiple edge cases in the program.
